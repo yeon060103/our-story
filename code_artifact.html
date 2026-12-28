@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리들의 기록 — OUR FAVORITE SCENES</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Pretendard & Noto Serif KR -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f4f0e8',
+            'cream-dark': '#eae4d8',
+            sage: '#dce5dc',
+            terracotta: '#a33b28',
+            'terracotta-dark': '#8a2f1f',
+            ink: '#222220',
+            'ink-soft': '#5c5852',
+            hairline: '#d8d1c5',
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #f4f0e8;
+      --bg-sage: #dce5dc;
+      --accent-terracotta: #a33b28;
+      --ink-charcoal: #222220;
+      --border-hairline: #d8d1c5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-charcoal);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle analog film grain texture */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.18;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
+    }
+
+    /* Vintage film color tone */
+    .film-photo {
+      filter: contrast(1.03) saturate(0.88) sepia(0.05);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+    }
+    .photo-card:hover .film-photo {
+      filter: contrast(1.06) saturate(1.0) sepia(0);
+      transform: scale(1.03);
+    }
+
+    /* Vintage lined notebook paper */
+    .lined-paper {
+      background-color: #faf7f1;
+      background-image: linear-gradient(transparent 95%, rgba(34, 34, 32, 0.1) 95%);
+      background-size: 100% 34px;
+      line-height: 34px;
+    }
+
+    /* Navigation underline */
+    .nav-item {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: #a33b28;
+      transition: width 0.25s ease;
+    }
+    .nav-item.active {
+      color: #a33b28;
+      font-weight: 600;
+    }
+    .nav-item.active::after,
+    .nav-item:hover::after {
+      width: 100%;
+    }
+
+    /* PIN shake animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    /* Modal fade up */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Hide scrollbar on thumbnail strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4f0e8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c8bfb0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a33b28;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-terracotta selection:text-cream flex flex-col min-h-screen">
+  <!-- Analog film grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Toast notification (no alert/confirm) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[10001] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-ink text-cream px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 border border-cream/15">
+      <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+      <span id="toast-message">저장되었습니다.</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       4-Digit Password Lock Screen (PIN: 7179)
+       ========================================== -->
+  <div id="lock-screen" class="fixed inset-0 z-[10000] bg-cream flex items-center justify-center px-4 transition-opacity duration-500">
+    <div class="w-full max-w-xs text-center">
+      <p class="text-[11px] tracking-[0.28em] text-ink-soft uppercase mb-2">PRIVATE ARCHIVE</p>
+      <h1 class="font-serif text-3xl font-semibold text-ink tracking-tight">우리들의 기록</h1>
+      <p class="text-xs text-ink-soft mt-2 mb-8">4자리 비밀번호를 입력해 입장하세요.</p>
+
+      <!-- PIN Dots -->
+      <div id="pin-dots" class="flex items-center justify-center gap-4 mb-3">
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-ink/40 transition-all duration-150"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-ink/40 transition-all duration-150"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-ink/40 transition-all duration-150"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-ink/40 transition-all duration-150"></span>
+      </div>
+      <p id="pin-error" class="h-5 text-xs text-terracotta font-medium mb-5 opacity-0 transition-opacity">비밀번호가 일치하지 않습니다.</p>
+
+      <!-- Numpad -->
+      <div class="grid grid-cols-3 gap-3 max-w-[240px] mx-auto">
+        <button type="button" data-num="1" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">1</button>
+        <button type="button" data-num="2" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">2</button>
+        <button type="button" data-num="3" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">3</button>
+        <button type="button" data-num="4" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">4</button>
+        <button type="button" data-num="5" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">5</button>
+        <button type="button" data-num="6" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">6</button>
+        <button type="button" data-num="7" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">7</button>
+        <button type="button" data-num="8" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">8</button>
+        <button type="button" data-num="9" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">9</button>
+        <button type="button" id="pin-clear" class="h-14 rounded-full text-xs text-ink-soft hover:text-terracotta transition-colors">초기화</button>
+        <button type="button" data-num="0" class="pin-btn h-14 rounded-full border border-hairline bg-cream-dark/40 hover:bg-sage hover:border-ink/30 active:scale-95 text-lg font-serif text-ink transition-all">0</button>
+        <button type="button" id="pin-backspace" aria-label="지우기" class="h-14 rounded-full text-sm text-ink-soft hover:text-ink transition-colors flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414-6.414a2 2 0 011.414-.586H19a2 2 0 012 2v10a2 2 0 01-2 2h-8.172a2 2 0 01-1.414-.586L3 12z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Header Navigation (Strictly 3 Menus)
+       ========================================== -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <button type="button" onclick="switchPage('home')" class="flex items-center gap-2.5 group">
+        <span class="w-2 h-2 rounded-full bg-terracotta group-hover:scale-125 transition-transform"></span>
+        <span class="font-serif text-base sm:text-lg font-semibold tracking-tight text-ink">우리들의 기록</span>
+      </button>
+
+      <nav class="flex items-center gap-6 sm:gap-9 text-xs sm:text-sm text-ink-soft">
+        <button type="button" data-page="home" onclick="switchPage('home')" class="nav-item active py-1">첫 페이지</button>
+        <button type="button" data-page="album" onclick="switchPage('album')" class="nav-item py-1">사진 앨범</button>
+        <button type="button" data-page="letters" onclick="switchPage('letters')" class="nav-item py-1">편지</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 relative z-10">
+    <!-- ==========================================
+         PAGE 1: 첫 페이지 (Editorial Magazine Cover)
+         ========================================== -->
+    <section id="page-home" class="page-view py-12 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Editorial Masthead -->
+        <div class="border-b border-hairline pb-8 mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-[11px] sm:text-xs tracking-[0.28em] text-terracotta font-semibold uppercase mb-3">OUR FAVORITE SCENES</p>
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-ink leading-[1.15] tracking-tight">
+              우리들의 기록
+            </h1>
+          </div>
+          <p class="text-sm sm:text-base text-ink-soft max-w-sm leading-relaxed font-normal">
+            함께 지나온 계절의 사진들, 그때의 짧은 말들과 천천히 써 내려간 편지를 차곡차곡 모아둔 우리만의 작은 아카이브.
+          </p>
+        </div>
+
+        <!-- Magazine Cover Hero Photo -->
+        <div class="relative rounded-2xl overflow-hidden border border-hairline bg-sage/50 shadow-sm group">
+          <div class="aspect-[16/10] sm:aspect-[16/9] w-full relative overflow-hidden bg-cream-dark">
+            <img
+              id="hero-cover-img"
+              src="KakaoTalk_20261228_131819260.jpg"
+              alt="우리들의 기록 대표사진"
+              class="w-full h-full object-cover film-photo"
+              onerror="handleHeroImageError(this)"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Subtle cover metadata -->
+            <div class="absolute top-5 left-5 sm:top-7 sm:left-7 text-cream/95 pointer-events-none drop-shadow">
+              <p class="text-[10px] sm:text-xs tracking-[0.25em] uppercase">ISSUE NO. 01</p>
+            </div>
+
+            <!-- Editable Cover Photo Controls -->
+            <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center gap-2 z-10">
+              <button
+                type="button"
+                id="hero-reset-btn"
+                onclick="resetHeroCover()"
+                class="hidden px-3.5 py-2 rounded-full bg-cream/90 hover:bg-cream text-ink text-xs font-medium shadow-md border border-hairline backdrop-blur-sm transition-all"
+              >
+                기본 사진으로
+              </button>
+              <label
+                for="hero-cover-input"
+                class="cursor-pointer px-4 py-2 rounded-full bg-ink/85 hover:bg-terracotta text-cream text-xs font-medium shadow-md backdrop-blur-sm transition-all flex items-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <span>대표사진 변경</span>
+              </label>
+              <input type="file" id="hero-cover-input" accept="image/*" class="hidden" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Intro Strip & Quick Navigation -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button
+            type="button"
+            onclick="switchPage('album')"
+            class="text-left p-7 rounded-2xl bg-sage/60 border border-hairline hover:border-ink/30 transition-all group flex items-center justify-between gap-4"
+          >
+            <div>
+              <p class="text-[11px] tracking-[0.2em] text-ink-soft uppercase mb-1.5">ARCHIVE 01</p>
+              <h2 class="font-serif text-2xl font-semibold text-ink group-hover:text-terracotta transition-colors">사진 앨범</h2>
+              <p class="text-xs sm:text-sm text-ink-soft mt-1.5">한 장면당 여러 장의 사진과 제목, 코멘트를 담아두는 공간</p>
+            </div>
+            <span class="w-10 h-10 rounded-full border border-ink/20 flex items-center justify-center text-ink group-hover:bg-terracotta group-hover:text-cream group-hover:border-terracotta transition-all shrink-0">→</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="switchPage('letters')"
+            class="text-left p-7 rounded-2xl bg-cream-dark/60 border border-hairline hover:border-ink/30 transition-all group flex items-center justify-between gap-4"
+          >
+            <div>
+              <p class="text-[11px] tracking-[0.2em] text-ink-soft uppercase mb-1.5">ARCHIVE 02</p>
+              <h2 class="font-serif text-2xl font-semibold text-ink group-hover:text-terracotta transition-colors">편지</h2>
+              <p class="text-xs sm:text-sm text-ink-soft mt-1.5">아날로그 줄 노트에 천천히 남겨두는 우리의 진심</p>
+            </div>
+            <span class="w-10 h-10 rounded-full border border-ink/20 flex items-center justify-center text-ink group-hover:bg-terracotta group-hover:text-cream group-hover:border-terracotta transition-all shrink-0">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: 사진 앨범 (Multi-Photo per Card)
+         ========================================== -->
+    <section id="page-album" class="page-view hidden py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-7 mb-10">
+          <div>
+            <p class="text-[11px] tracking-[0.24em] text-terracotta font-semibold uppercase mb-2">PHOTO ARCHIVE</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">사진 앨범</h2>
+            <p class="text-sm text-ink-soft mt-2">사진을 클릭하면 여러 장을 넘겨보고 제목과 코멘트를 수정할 수 있어요.</p>
+          </div>
+          <button
+            type="button"
+            onclick="openUploadModal()"
+            class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream text-xs sm:text-sm font-medium shadow-sm transition-all active:scale-95 flex items-center gap-1.5"
+          >
+            <span>+</span>
+            <span>사진 올리기</span>
+          </button>
+        </div>
+
+        <!-- Album Grid -->
+        <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: 편지 (Lined-Note Letters)
+         ========================================== -->
+    <section id="page-letters" class="page-view hidden py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-7 mb-10">
+          <div>
+            <p class="text-[11px] tracking-[0.24em] text-terracotta font-semibold uppercase mb-2">LETTERS</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">편지</h2>
+            <p class="text-sm text-ink-soft mt-2">조금 길어져도 괜찮은 이야기, 언제든 꺼내 읽고 싶은 편지함.</p>
+          </div>
+          <button
+            type="button"
+            onclick="openLetterModal()"
+            class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-ink hover:bg-terracotta text-cream text-xs sm:text-sm font-medium shadow-sm transition-all active:scale-95 flex items-center gap-1.5"
+          >
+            <span>+</span>
+            <span>편지 쓰기</span>
+          </button>
+        </div>
+
+        <div id="letters-list" class="space-y-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-hairline py-10 mt-auto relative z-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 text-center">
+      <p class="text-xs tracking-[0.18em] text-ink-soft">© 우리들의 기록</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL 1: Multi-Photo Upload Modal
+       ========================================== -->
+  <div id="upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-sm p-4">
+    <div class="bg-cream border border-hairline rounded-2xl shadow-2xl w-full max-w-lg p-6 sm:p-7 relative animate-fade-up max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('upload-modal')" class="absolute top-5 right-5 text-ink-soft hover:text-terracotta text-lg">✕</button>
+      <p class="text-[11px] tracking-[0.22em] text-terracotta font-semibold uppercase">NEW MEMORY</p>
+      <h3 class="font-serif text-2xl font-semibold text-ink mt-1 mb-5">사진 올리기</h3>
+
+      <form id="upload-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-ink-soft mb-1.5">사진 선택 (여러 장 동시 선택 가능)</label>
+          <input
+            type="file"
+            id="upload-file-input"
+            accept="image/*"
+            multiple
+            class="block w-full text-xs text-ink file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-ink file:text-cream hover:file:bg-terracotta cursor-pointer transition-colors"
+          />
+          <!-- Selected thumbnails preview with individual remove button -->
+          <div id="upload-preview-grid" class="hidden mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="upload-title" class="block text-xs font-medium text-ink-soft mb-1">제목</label>
+            <input type="text" id="upload-title" required placeholder="예: 늦가을 한강 산책" class="w-full px-3.5 py-2.5 bg-white/80 border border-hairline rounded-xl text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="upload-date" class="block text-xs font-medium text-ink-soft mb-1">날짜</label>
+            <input type="date" id="upload-date" required class="w-full px-3 py-2.5 bg-white/80 border border-hairline rounded-xl text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+
+        <div>
+          <label for="upload-comment" class="block text-xs font-medium text-ink-soft mb-1">코멘트</label>
+          <textarea id="upload-comment" rows="3" placeholder="그날의 공기, 기억하고 싶은 이야기를 남겨보세요." class="w-full px-3.5 py-2.5 bg-white/80 border border-hairline rounded-xl text-sm focus:outline-none focus:border-terracotta resize-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('upload-modal')" class="px-4 py-2 text-xs text-ink-soft hover:text-ink">취소</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream text-xs font-medium shadow-sm transition-colors">앨범에 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: Multi-Photo Carousel Lightbox + Inline Edit
+       ========================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-cream rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden relative animate-fade-up flex flex-col md:flex-row max-h-[92vh]">
+      <button type="button" onclick="closeModal('lightbox-modal')" aria-label="닫기" class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-cream/90 hover:bg-cream text-ink hover:text-terracotta flex items-center justify-center shadow-md transition-colors">✕</button>
+
+      <!-- Left: Carousel Image Area -->
+      <div class="md:w-3/5 bg-ink flex flex-col relative select-none">
+        <div class="relative flex-1 flex items-center justify-center min-h-[260px] sm:min-h-[360px] md:min-h-[440px] max-h-[58vh] md:max-h-[75vh] overflow-hidden">
+          <img id="lb-img" src="" alt="사진 크게 보기" class="w-full h-full object-contain bg-ink" />
+
+          <!-- Counter badge -->
+          <span id="lb-counter" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink/70 text-cream text-[11px] font-medium tracking-wider backdrop-blur-sm">1 / 1</span>
+
+          <!-- Prev / Next buttons -->
+          <button type="button" id="lb-prev-btn" onclick="changeLightboxSlide(-1)" aria-label="이전 사진" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ink/60 hover:bg-ink/90 text-cream text-xl flex items-center justify-center transition-all">‹</button>
+          <button type="button" id="lb-next-btn" onclick="changeLightboxSlide(1)" aria-label="다음 사진" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ink/60 hover:bg-ink/90 text-cream text-xl flex items-center justify-center transition-all">›</button>
+        </div>
+
+        <!-- Thumbnail strip + quick add photo -->
+        <div class="bg-[#181817] border-t border-cream/10 px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div id="lb-thumbs" class="flex items-center gap-2"></div>
+          <label
+            for="lb-add-photo-input"
+            class="shrink-0 h-12 px-3 rounded-lg border border-dashed border-cream/35 hover:border-cream/80 text-cream/80 hover:text-cream text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors"
+            title="이 카드에 사진 추가"
+          >
+            <span>+ 사진 추가</span>
+          </label>
+          <input type="file" id="lb-add-photo-input" accept="image/*" multiple class="hidden" />
+        </div>
+      </div>
+
+      <!-- Right: Details & Inline Edit -->
+      <div class="md:w-2/5 p-6 flex flex-col justify-between bg-cream overflow-y-auto">
+        <!-- Read mode -->
+        <div id="lb-view-mode">
+          <p id="lb-date" class="text-[11px] tracking-[0.18em] text-ink-soft font-medium uppercase"></p>
+          <h4 id="lb-title" class="font-serif text-2xl font-semibold text-ink mt-2 leading-snug"></h4>
+          <div class="w-10 h-[1.5px] bg-terracotta my-4"></div>
+          <p id="lb-comment" class="text-sm text-ink/85 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- Edit mode -->
+        <form id="lb-edit-form" class="hidden space-y-3.5">
+          <p class="text-[11px] tracking-[0.2em] text-terracotta font-semibold uppercase">EDIT</p>
+          <div>
+            <label for="lb-edit-title" class="block text-xs text-ink-soft mb-1">제목</label>
+            <input type="text" id="lb-edit-title" required class="w-full px-3 py-2 bg-white border border-hairline rounded-lg text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="lb-edit-date" class="block text-xs text-ink-soft mb-1">날짜</label>
+            <input type="date" id="lb-edit-date" required class="w-full px-3 py-2 bg-white border border-hairline rounded-lg text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="lb-edit-comment" class="block text-xs text-ink-soft mb-1">코멘트</label>
+            <textarea id="lb-edit-comment" rows="4" class="w-full px-3 py-2 bg-white border border-hairline rounded-lg text-sm focus:outline-none focus:border-terracotta resize-none"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="toggleLightboxEdit(false)" class="px-3.5 py-1.5 text-xs text-ink-soft hover:text-ink">취소</button>
+            <button type="submit" class="px-4 py-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream text-xs font-medium">저장</button>
+          </div>
+        </form>
+
+        <!-- Action buttons -->
+        <div id="lb-actions" class="pt-5 mt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="toggleLightboxEdit(true)" class="text-ink hover:text-terracotta font-medium underline underline-offset-4">수정</button>
+            <button type="button" id="lb-delete-photo-btn" onclick="deleteCurrentPhoto()" class="text-ink-soft hover:text-terracotta">현재 사진 삭제</button>
+          </div>
+          <button type="button" onclick="deleteWholeCard()" class="text-terracotta/85 hover:text-terracotta">카드 전체 삭제</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 3: Letter Composer Modal
+       ========================================== -->
+  <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-sm p-4">
+    <div class="bg-cream border border-hairline rounded-2xl shadow-2xl w-full max-w-2xl p-6 sm:p-7 relative animate-fade-up max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('letter-modal')" class="absolute top-5 right-5 text-ink-soft hover:text-terracotta text-lg">✕</button>
+      <p class="text-[11px] tracking-[0.22em] text-terracotta font-semibold uppercase">NEW LETTER</p>
+      <h3 class="font-serif text-2xl font-semibold text-ink mt-1 mb-5">편지 쓰기</h3>
+
+      <form id="letter-form" class="space-y-4">
+        <div>
+          <label for="letter-title" class="block text-xs font-medium text-ink-soft mb-1">편지 제목</label>
+          <input type="text" id="letter-title" required placeholder="예: 2026년 겨울, 너에게" class="w-full px-3.5 py-2.5 bg-white/80 border border-hairline rounded-xl text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="letter-to" class="block text-xs font-medium text-ink-soft mb-1">받는 사람</label>
+            <input type="text" id="letter-to" required placeholder="소중한 친구에게" class="w-full px-3.5 py-2.5 bg-white/80 border border-hairline rounded-xl text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="letter-from" class="block text-xs font-medium text-ink-soft mb-1">보내는 사람</label>
+            <input type="text" id="letter-from" required placeholder="너의 친구" class="w-full px-3.5 py-2.5 bg-white/80 border border-hairline rounded-xl text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="letter-date" class="block text-xs font-medium text-ink-soft mb-1">날짜</label>
+            <input type="date" id="letter-date" required class="w-full px-3.5 py-2.5 bg-white/80 border border-hairline rounded-xl text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+        <div>
+          <label for="letter-body" class="block text-xs font-medium text-ink-soft mb-1">본문</label>
+          <textarea id="letter-body" rows="8" required placeholder="천천히 진심을 담아 적어보세요..." class="w-full px-4 py-3 lined-paper border border-hairline rounded-xl text-sm font-serif text-ink focus:outline-none focus:border-terracotta resize-y"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('letter-modal')" class="px-4 py-2 text-xs text-ink-soft hover:text-ink">취소</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-ink hover:bg-terracotta text-cream text-xs font-medium shadow-sm transition-colors">편지 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JavaScript Logic
+       ========================================== -->
+  <script>
+    const CORRECT_PIN = '7179';
+    const DEFAULT_COVER_SRC = 'KakaoTalk_20261228_131819260.jpg';
+    const FALLBACK_COVER_SVG = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+        <rect width="1200" height="720" fill="#dce5dc"/>
+        <rect x="48" y="48" width="1104" height="624" rx="18" fill="none" stroke="#a33b28" stroke-opacity="0.28" stroke-dasharray="6 8" stroke-width="2"/>
+        <text x="600" y="340" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#222220">OUR FAVORITE SCENES</text>
+        <text x="600" y="395" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#5c5852">우측 하단 '대표사진 변경' 버튼으로 사진을 올려주세요</text>
+      </svg>
+    `)}`;
+
+    const STORAGE_KEYS = {
+      cover: 'hero_cover_image',
+      album: 'our_record_album_v2',
+      legacyAlbum: ['our_archive_photos_v1', 'album_photos', 'photos'],
+      letters: 'our_record_letters_v2',
+      legacyLetters: ['our_archive_letters_v1', 'letters'],
+    };
+
+    const SAMPLE_ALBUM = [
+      {
+        id: 'alb_1',
+        title: '아무 말 없이 웃던 가을 오후',
+        date: '2025-10-18',
+        comment: '바람이 꽤 쌀쌀해졌는데도 편의점 라면 하나로 두 시간을 버텼던 날. 이때 찍어둔 사진들 보니까 괜히 마음이 따뜻해지네.',
+        images: [
+          'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
+        ],
+      },
+      {
+        id: 'alb_2',
+        title: '계획 없던 즉흥 바다 여행',
+        date: '2024-08-22',
+        comment: '기차표만 끊어서 내려갔던 여름. 파도 소리 들으면서 먹던 아이스크림 맛을 아직도 기억해.',
+        images: [
+          'https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+        ],
+      },
+      {
+        id: 'alb_3',
+        title: '우리끼리 보낸 따뜻한 연말',
+        date: '2023-12-24',
+        comment: '캐롤이 잔잔하게 나오던 날, 한 해 동안 수고 많았다고 서로 잔 부딪히며 웃었던 기억.',
+        images: [
+          'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80',
+        ],
+      },
+    ];
+
+    const SAMPLE_LETTERS = [
+      {
+        id: 'let_1',
+        title: '2026년 겨울, 지나온 계절의 너에게',
+        to: '가장 오래된 친구에게',
+        from: '너의 영원한 편',
+        date: '2026-12-28',
+        expanded: true,
+        body: `안녕, 오랜만에 긴 편지를 써보네.\n\n문득 사진첩을 정리하다가 우리가 처음 만났던 날부터 지금까지 찍은 사진들이 꽤 많이 쌓였다는 걸 깨달았어. 그땐 매일 보는 게 당연해서 잘 몰랐는데, 시간이 지나고 나니 그 사소한 순간들이 얼마나 큰 위로였는지 이제야 알 것 같아.\n\n각자의 속도로 살아가다 보면 예전처럼 자주 못 만날 때도 있겠지만, 그래도 이 페이지 안에 우리가 함께한 시간들이 고스란히 남아 있으니까 언제든 지칠 때 들러서 쉬어 갔으면 좋겠어.`,
+      },
+    ];
+
+    // State
+    let enteredPin = '';
+    let isUnlocked = false;
+    let album = loadAndMigrateAlbum();
+    let letters = loadLetters();
+    let pendingUploadImages = [];
+    let currentLightboxCardId = null;
+    let currentLightboxIndex = 0;
+
+    // ==========================================
+    // Persistence & Migration Helpers
+    // ==========================================
+    function loadAndMigrateAlbum() {
+      const normalize = (entry, idx) => {
+        const imgs = Array.isArray(entry.images)
+          ? entry.images.filter(Boolean)
+          : entry.src
+          ? [entry.src]
+          : entry.url
+          ? [entry.url]
+          : [];
+        return {
+          id: entry.id || `alb_mig_${idx}_${Date.now()}`,
+          title: entry.title || entry.caption || '제목 없는 추억',
+          date: entry.date || new Date().toISOString().split('T')[0],
+          comment: entry.comment || entry.memo || '',
+          images: imgs,
+        };
+      };
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.album);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return parsed.map(normalize).filter(item => item.images.length > 0);
+          }
+        }
+        // Migrate from legacy single-image keys
+        for (const key of STORAGE_KEYS.legacyAlbum) {
+          const legacy = localStorage.getItem(key);
+          if (legacy) {
+            const parsed = JSON.parse(legacy);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const migrated = parsed.map(normalize).filter(item => item.images.length > 0);
+              localStorage.setItem(STORAGE_KEYS.album, JSON.stringify(migrated));
+              return migrated;
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Album load error:', e);
+      }
+      return [...SAMPLE_ALBUM];
+    }
+
+    function loadLetters() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.letters);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+        for (const key of STORAGE_KEYS.legacyLetters) {
+          const legacy = localStorage.getItem(key);
+          if (legacy) {
+            const parsed = JSON.parse(legacy);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Letters load error:', e);
+      }
+      return [...SAMPLE_LETTERS];
+    }
+
+    function saveAlbum() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.album, JSON.stringify(album));
+      } catch (e) {
+        showToast('저장 공간이 부족합니다. 일부 사진 크기를 줄여주세요.');
+      }
+    }
+
+    function saveLetters() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.letters, JSON.stringify(letters));
+      } catch (e) {
+        showToast('편지 저장 중 오류가 발생했습니다.');
+      }
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // ==========================================
+    // 4-Digit PIN Lock Screen
+    // ==========================================
+    function updatePinDots() {
+      const dots = document.querySelectorAll('.pin-dot');
+      dots.forEach((dot, i) => {
+        if (i < enteredPin.length) {
+          dot.classList.add('bg-terracotta', 'border-terracotta', 'scale-110');
+        } else {
+          dot.classList.remove('bg-terracotta', 'border-terracotta', 'scale-110');
+        }
+      });
+    }
+
+    function handlePinDigit(digit) {
+      if (isUnlocked || enteredPin.length >= 4) return;
+      enteredPin += digit;
+      document.getElementById('pin-error').classList.add('opacity-0');
+      updatePinDots();
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === CORRECT_PIN) {
+          isUnlocked = true;
+          const lockScreen = document.getElementById('lock-screen');
+          lockScreen.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => lockScreen.classList.add('hidden'), 500);
+        } else {
+          const dotsWrap = document.getElementById('pin-dots');
+          const err = document.getElementById('pin-error');
+          dotsWrap.classList.add('animate-shake');
+          err.classList.remove('opacity-0');
+          setTimeout(() => {
+            dotsWrap.classList.remove('animate-shake');
+            enteredPin = '';
+            updatePinDots();
+          }, 420);
+        }
+      }
+    }
+
+    function handlePinBackspace() {
+      if (isUnlocked || enteredPin.length === 0) return;
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function handlePinClear() {
+      if (isUnlocked) return;
+      enteredPin = '';
+      document.getElementById('pin-error').classList.add('opacity-0');
+      updatePinDots();
+    }
+
+    document.querySelectorAll('.pin-btn').forEach(btn => {
+      btn.addEventListener('click', () => handlePinDigit(btn.dataset.num));
+    });
+    document.getElementById('pin-backspace').addEventListener('click', handlePinBackspace);
+    document.getElementById('pin-clear').addEventListener('click', handlePinClear);
+
+    // Physical keyboard support (PIN + Lightbox Arrows + Escape)
+    document.addEventListener('keydown', (e) => {
+      if (!isUnlocked) {
+        if (/^[0-9]$/.test(e.key)) handlePinDigit(e.key);
+        else if (e.key === 'Backspace') handlePinBackspace();
+        else if (e.key === 'Escape') handlePinClear();
+        return;
+      }
+
+      const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+      const isTyping = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+      if (lbOpen && !isTyping) {
+        if (e.key === 'ArrowLeft') changeLightboxSlide(-1);
+        else if (e.key === 'ArrowRight') changeLightboxSlide(1);
+        else if (e.key === 'Escape') closeModal('lightbox-modal');
+      } else if (e.key === 'Escape') {
+        closeModal('upload-modal');
+        closeModal('letter-modal');
+      }
+    });
+
+    // ==========================================
+    // Navigation (Strictly 3 Pages)
+    // ==========================================
+    function switchPage(page) {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === page);
+      });
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // Editable Hero Cover Photo
+    // ==========================================
+    function loadHeroCover() {
+      const saved = localStorage.getItem(STORAGE_KEYS.cover);
+      const img = document.getElementById('hero-cover-img');
+      const resetBtn = document.getElementById('hero-reset-btn');
+      if (saved) {
+        img.src = saved;
+        resetBtn.classList.remove('hidden');
+      } else {
+        img.src = DEFAULT_COVER_SRC;
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleHeroImageError(img) {
+      if (img.src !== FALLBACK_COVER_SVG) {
+        img.src = FALLBACK_COVER_SVG;
+      }
+    }
+
+    document.getElementById('hero-cover-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          localStorage.setItem(STORAGE_KEYS.cover, ev.target.result);
+          loadHeroCover();
+          showToast('대표사진이 변경되었습니다.');
+        } catch (err) {
+          showToast('저장 공간이 부족해 대표사진을 저장할 수 없습니다.');
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    function resetHeroCover() {
+      localStorage.removeItem(STORAGE_KEYS.cover);
+      loadHeroCover();
+      showToast('기본 대표사진으로 되돌렸습니다.');
+    }
+
+    // ==========================================
+    // Modal Helpers
+    // ==========================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    ['upload-modal', 'lightbox-modal', 'letter-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // ==========================================
+    // Multi-Photo Album Upload
+    // ==========================================
+    function openUploadModal() {
+      pendingUploadImages = [];
+      document.getElementById('upload-form').reset();
+      document.getElementById('upload-date').value = new Date().toISOString().split('T')[0];
+      renderUploadPreviews();
+      openModal('upload-modal');
+    }
+
+    function readFilesAsDataUrls(fileList) {
+      const files = Array.from(fileList || []);
+      return Promise.all(
+        files.map(file => new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => resolve(ev.target.result);
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+        }))
+      ).then(results => results.filter(Boolean));
+    }
+
+    function renderUploadPreviews() {
+      const grid = document.getElementById('upload-preview-grid');
+      if (pendingUploadImages.length === 0) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+      grid.classList.remove('hidden');
+      grid.innerHTML = pendingUploadImages.map((src, idx) => `
+        <div class="relative aspect-square rounded-lg overflow-hidden border border-hairline bg-cream-dark">
+          <img src="${src}" alt="선택한 사진 ${idx + 1}" class="w-full h-full object-cover" />
+          <button
+            type="button"
+            onclick="removePendingImage(${idx})"
+            aria-label="사진 제거"
+            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-ink/80 hover:bg-terracotta text-cream text-[11px] flex items-center justify-center shadow"
+          >×</button>
+        </div>
+      `).join('');
+    }
+
+    function removePendingImage(idx) {
+      pendingUploadImages.splice(idx, 1);
+      renderUploadPreviews();
+    }
+
+    document.getElementById('upload-file-input').addEventListener('change', async (e) => {
+      const newUrls = await readFilesAsDataUrls(e.target.files);
+      pendingUploadImages.push(...newUrls);
+      renderUploadPreviews();
+      e.target.value = '';
+    });
+
+    document.getElementById('upload-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pendingUploadImages.length === 0) {
+        showToast('최소 1장의 사진을 선택해주세요.');
+        return;
+      }
+      const newCard = {
+        id: `alb_${Date.now()}`,
+        title: document.getElementById('upload-title').value.trim(),
+        date: document.getElementById('upload-date').value,
+        comment: document.getElementById('upload-comment').value.trim(),
+        images: [...pendingUploadImages],
+      };
+      album.unshift(newCard);
+      saveAlbum();
+      renderAlbum();
+      closeModal('upload-modal');
+      showToast(`${newCard.images.length}장의 사진이 앨범에 저장되었습니다.`);
+    });
+
+    // ==========================================
+    // Album Grid Rendering
+    // ==========================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAlbum() {
+      const grid = document.getElementById('album-grid');
+      if (album.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-center text-sm text-ink-soft py-16 border border-dashed border-hairline rounded-2xl">아직 등록된 사진이 없어요. 첫 번째 추억을 올려보세요.</p>`;
+        return;
+      }
+      grid.innerHTML = album.map(card => {
+        const count = card.images.length;
+        const cover = card.images[0] || FALLBACK_COVER_SVG;
+        return `
+          <article
+            onclick="openLightbox('${card.id}', 0)"
+            class="photo-card cursor-pointer bg-white/60 rounded-2xl overflow-hidden border border-hairline hover:border-ink/25 shadow-sm hover:shadow-md transition-all flex flex-col"
+          >
+            <div class="relative aspect-[4/3] overflow-hidden bg-cream-dark">
+              <img src="${cover}" alt="${escapeHtml(card.title)}" loading="lazy" class="w-full h-full object-cover film-photo" />
+              ${count > 1 ? `
+                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-ink/75 text-cream text-[11px] font-medium flex items-center gap-1 backdrop-blur-sm">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2" />
+                  </svg>
+                  <span>${count}장</span>
+                </div>
+              ` : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] text-ink-soft tracking-wider">${escapeHtml(card.date)}</p>
+                <h3 class="font-serif text-base font-semibold text-ink mt-1 truncate">${escapeHtml(card.title)}</h3>
+              </div>
+              ${card.comment ? `<p class="text-xs text-ink-soft mt-2 line-clamp-2 leading-relaxed">${escapeHtml(card.comment)}</p>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // Carousel Lightbox & Inline Edit
+    // ==========================================
+    function getCurrentCard() {
+      return album.find(c => c.id === currentLightboxCardId);
+    }
+
+    function openLightbox(cardId, index = 0) {
+      currentLightboxCardId = cardId;
+      currentLightboxIndex = index;
+      toggleLightboxEdit(false);
+      renderLightboxContent();
+      openModal('lightbox-modal');
+    }
+
+    function renderLightboxContent() {
+      const card = getCurrentCard();
+      if (!card || card.images.length === 0) {
+        closeModal('lightbox-modal');
+        return;
+      }
+      if (currentLightboxIndex >= card.images.length) currentLightboxIndex = 0;
+      if (currentLightboxIndex < 0) currentLightboxIndex = card.images.length - 1;
+
+      const total = card.images.length;
+      document.getElementById('lb-img').src = card.images[currentLightboxIndex];
+      document.getElementById('lb-counter').textContent = `${currentLightboxIndex + 1} / ${total}`;
+      document.getElementById('lb-date').textContent = card.date;
+      document.getElementById('lb-title').textContent = card.title;
+      document.getElementById('lb-comment').textContent = card.comment || '남겨진 코멘트가 없습니다.';
+
+      const prevBtn = document.getElementById('lb-prev-btn');
+      const nextBtn = document.getElementById('lb-next-btn');
+      prevBtn.classList.toggle('hidden', total <= 1);
+      nextBtn.classList.toggle('hidden', total <= 1);
+
+      const delPhotoBtn = document.getElementById('lb-delete-photo-btn');
+      delPhotoBtn.classList.toggle('hidden', total <= 1);
+
+      // Thumbnail strip
+      const thumbs = document.getElementById('lb-thumbs');
+      thumbs.innerHTML = card.images.map((src, idx) => `
+        <button
+          type="button"
+          onclick="jumpToLightboxSlide(${idx})"
+          class="shrink-0 w-12 h-12 rounded-lg overflow-hidden border-2 transition-all ${idx === currentLightboxIndex ? 'border-terracotta opacity-100 scale-105' : 'border-transparent opacity-55 hover:opacity-90'}"
+        >
+          <img src="${src}" alt="썸네일 ${idx + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function changeLightboxSlide(step) {
+      const card = getCurrentCard();
+      if (!card || card.images.length <= 1) return;
+      currentLightboxIndex = (currentLightboxIndex + step + card.images.length) % card.images.length;
+      renderLightboxContent();
+    }
+
+    function jumpToLightboxSlide(idx) {
+      currentLightboxIndex = idx;
+      renderLightboxContent();
+    }
+
+    function toggleLightboxEdit(isEditing) {
+      const viewMode = document.getElementById('lb-view-mode');
+      const editForm = document.getElementById('lb-edit-form');
+      const actions = document.getElementById('lb-actions');
+
+      if (isEditing) {
+        const card = getCurrentCard();
+        if (!card) return;
+        document.getElementById('lb-edit-title').value = card.title;
+        document.getElementById('lb-edit-date').value = card.date;
+        document.getElementById('lb-edit-comment').value = card.comment || '';
+        viewMode.classList.add('hidden');
+        actions.classList.add('hidden');
+        editForm.classList.remove('hidden');
+      } else {
+        viewMode.classList.remove('hidden');
+        actions.classList.remove('hidden');
+        editForm.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('lb-edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const card = getCurrentCard();
+      if (!card) return;
+      card.title = document.getElementById('lb-edit-title').value.trim();
+      card.date = document.getElementById('lb-edit-date').value;
+      card.comment = document.getElementById('lb-edit-comment').value.trim();
+      saveAlbum();
+      renderAlbum();
+      renderLightboxContent();
+      toggleLightboxEdit(false);
+      showToast('수정 내용이 저장되었습니다.');
+    });
+
+    // Append more photos to existing card inside lightbox
+    document.getElementById('lb-add-photo-input').addEventListener('change', async (e) => {
+      const card = getCurrentCard();
+      if (!card) return;
+      const newUrls = await readFilesAsDataUrls(e.target.files);
+      if (newUrls.length === 0) return;
+      card.images.push(...newUrls);
+      currentLightboxIndex = card.images.length - newUrls.length;
+      saveAlbum();
+      renderAlbum();
+      renderLightboxContent();
+      showToast(`${newUrls.length}장의 사진이 추가되었습니다.`);
+      e.target.value = '';
+    });
+
+    function deleteCurrentPhoto() {
+      const card = getCurrentCard();
+      if (!card || card.images.length <= 1) return;
+      card.images.splice(currentLightboxIndex, 1);
+      if (currentLightboxIndex >= card.images.length) {
+        currentLightboxIndex = card.images.length - 1;
+      }
+      saveAlbum();
+      renderAlbum();
+      renderLightboxContent();
+      showToast('선택한 사진이 삭제되었습니다.');
+    }
+
+    function deleteWholeCard() {
+      album = album.filter(c => c.id !== currentLightboxCardId);
+      saveAlbum();
+      renderAlbum();
+      closeModal('lightbox-modal');
+      showToast('앨범 카드가 삭제되었습니다.');
+    }
+
+    // ==========================================
+    // Letters (Lined Notebook)
+    // ==========================================
+    function openLetterModal() {
+      document.getElementById('letter-form').reset();
+      document.getElementById('letter-date').value = new Date().toISOString().split('T')[0];
+      openModal('letter-modal');
+    }
+
+    function renderLetters() {
+      const list = document.getElementById('letters-list');
+      if (letters.length === 0) {
+        list.innerHTML = `<p class="text-center text-sm text-ink-soft py-16 border border-dashed border-hairline rounded-2xl">아직 작성된 편지가 없어요. 첫 번째 편지를 써보세요.</p>`;
+        return;
+      }
+      list.innerHTML = letters.map(l => `
+        <article class="bg-[#faf7f1] border border-hairline rounded-2xl overflow-hidden shadow-sm">
+          <div onclick="toggleLetter('${l.id}')" class="p-6 cursor-pointer hover:bg-cream-dark/35 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] tracking-[0.18em] text-terracotta font-medium uppercase">${escapeHtml(l.date)} · To. ${escapeHtml(l.to)}</p>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink mt-1">${escapeHtml(l.title)}</h3>
+            </div>
+            <span class="text-xs text-ink-soft self-end sm:self-center">${l.expanded ? '접기 ▲' : '읽기 ▼'}</span>
+          </div>
+          ${l.expanded ? `
+            <div class="px-6 sm:px-9 pb-8 pt-2 border-t border-hairline lined-paper">
+              <div class="font-serif text-sm sm:text-[15px] text-ink/90 whitespace-pre-line py-2">${escapeHtml(l.body)}</div>
+              <div class="mt-6 flex items-center justify-between text-xs text-ink-soft">
+                <button type="button" onclick="deleteLetter('${l.id}')" class="text-terracotta/80 hover:text-terracotta underline underline-offset-4">편지 삭제</button>
+                <span class="font-serif text-base text-ink">From. ${escapeHtml(l.from)}</span>
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+    }
+
+    function toggleLetter(id) {
+      letters = letters.map(l => l.id === id ? { ...l, expanded: !l.expanded } : l);
+      saveLetters();
+      renderLetters();
+    }
+
+    function deleteLetter(id) {
+      letters = letters.filter(l => l.id !== id);
+      saveLetters();
+      renderLetters();
+      showToast('편지가 삭제되었습니다.');
+    }
+
+    document.getElementById('letter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newLetter = {
+        id: `let_${Date.now()}`,
+        title: document.getElementById('letter-title').value.trim(),
+        to: document.getElementById('letter-to').value.trim(),
+        from: document.getElementById('letter-from').value.trim(),
+        date: document.getElementById('letter-date').value,
+        expanded: true,
+        body: document.getElementById('letter-body').value.trim(),
+      };
+      letters.unshift(newLetter);
+      saveLetters();
+      renderLetters();
+      closeModal('letter-modal');
+      showToast('편지가 저장되었습니다.');
+    });
+
+    // ==========================================
+    // Init
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadHeroCover();
+      renderAlbum();
+      renderLetters();
+    });
+  </script>
+</body>
+</html>
